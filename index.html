@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#9b5de5" />
+  <title>נועה וכוכבי הכפל</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="magic-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="נועה וכוכבי הכפל — דף הבית"><span class="brand-mark">✦</span><span>נועה וכוכבי הכפל</span></a>
+      <nav class="top-actions" aria-label="פעולות במשחק">
+        <button class="nav-button home-nav" id="homeButton">🏠 החדר שלי</button>
+        <button class="wallet-button" id="coinButton" aria-label="מטבעות שצברת"><span>🪙</span><b id="coinCount">0</b></button>
+        <button class="nav-button" id="wardrobeButton">🎀 המלתחה <span id="tokenBadge" class="mini-badge hidden">0</span></button>
+        <button class="nav-button shop-nav" id="shopButton">🛍️ חנות הצעצועים</button>
+        <button class="nav-button collection-nav" id="collectionButton">🏆 לוח האוסף</button>
+        <button class="nav-button print-nav" id="printButton">🖨️ הדפסת החדר</button>
+        <button class="nav-button reset-nav" id="resetButton">↻ להתחיל מהתחלה</button>
+        <button class="icon-button" id="soundButton" aria-label="כיבוי צלילים">♫</button>
+      </nav>
+    </header>
+    <div class="player-banner"><span>הָאֹסֶף שֶׁל</span> <strong id="playerNameDisplay">הַכּוֹכֶבֶת</strong></div>
+    <nav id="roomMap" class="room-map" aria-label="מפת החדרים"></nav>
+
+    <section id="welcomeScreen" class="welcome screen">
+      <div class="welcome-copy">
+        <span class="eyebrow">משחקת • מתקדמת • יוצרת</span>
+        <h1>עזרי לנועה<br><span>להאיר בסטייל שלה</span></h1>
+        <p>פתרי סדרת תרגילי כפל, צברי מטבעות ובסיום בחרי פריט חדש לנועה או לחדר.</p>
+        <div class="setup-card">
+          <label class="name-label" for="playerName">מָה הַשֵּׁם שֶׁלָּךְ?</label>
+          <div class="player-login-row"><input class="name-input" id="playerName" maxlength="16" autocomplete="name" placeholder="כִּתְבִי אֶת הַשֵּׁם שֶׁלָּךְ" /><button class="load-player-button" id="loadPlayerButton">כניסה למשחק שמור</button></div>
+          <p class="save-status" id="saveStatus">ההתקדמות נשמרת אוטומטית לפי השם שלך 💾</p>
+          <div class="room-practice-info"><span id="currentRoomIcon">🛋️</span><div><small>החדר הנוכחי</small><strong id="currentRoomName">הסלון</strong><p id="currentRoomTable">משחקים בכפל של 2 • ארבעה תרגילים</p></div></div>
+          <div id="tablePicker" class="hidden"></div>
+          <div class="room-start-actions"><button class="primary-button" id="startButton">משחק קצר — 4 תרגילים <span>←</span></button><button class="secondary-button" id="examButton">מבחן לפתיחת החדר הבא</button></div>
+          <button class="secondary-button hidden" id="resumeButton">להמשיך את המסלול</button>
+          <p id="nameFeedback" class="name-feedback"></p>
+        </div>
+        <div class="game-promise"><span>✓ בלי ניחושים</span><span>♡ בלי לחץ של זמן</span><span>✦ פרס אחד בכל ארבעה תרגילים</span></div>
+      </div>
+
+      <div id="avatarHome" class="avatar-home">
+        <h1 id="printTitle" class="print-title">החדר של הכוכבת</h1>
+        <article id="avatarCard" class="avatar-card">
+          <div class="avatar-heading"><div><small>החברה שלך למסע</small><strong>נועה</strong></div><span class="mood-bubble" id="moodBubble">עוד לא התארגנתי...</span></div>
+          <div class="avatar-stage">
+            <div class="vanity-star vs1">✦</div><div class="vanity-star vs2">♡</div><div class="vanity-star vs3">✧</div>
+            <div class="room-toy-collection" id="roomToyCollection" aria-label="אוסף הצעצועים בחדר"></div>
+            <div class="room-decor-layer" id="roomDecor" aria-label="הרהיטים שאספת לחדר"></div>
+            <div class="room-drag-hint">✥ אפשר לגרור את פריטי החדר ולסדר אותם</div>
+            <img id="noaSprite" class="noa-sprite" src="assets/noa-messy-v2.png" alt="נועה עם שיער בלונדיני ארוך ומבולגן ובגדי התחלה מרופטים" />
+            <svg id="noaAvatar" class="noa-avatar" viewBox="0 0 320 440" role="img" aria-label="נועה, הדמות במשחק">
+              <defs>
+                <linearGradient id="roseDress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff91c2"/><stop offset="1" stop-color="#d9428b"/></linearGradient>
+                <linearGradient id="violetDress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9a7ff"/><stop offset="1" stop-color="#7d46d2"/></linearGradient>
+                <linearGradient id="mintDress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5f3df"/><stop offset="1" stop-color="#42b88f"/></linearGradient>
+                <linearGradient id="hairGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e99a62"/><stop offset=".48" stop-color="#b9573e"/><stop offset="1" stop-color="#713246"/></linearGradient>
+              </defs>
+              <ellipse cx="160" cy="418" rx="96" ry="14" fill="#cdaee2" opacity=".38"/>
+              <g id="hairMessy" class="avatar-layer">
+                <path d="M84 144Q55 78 105 39Q159 4 215 42Q257 74 235 145L212 185H101Z" fill="url(#hairGold)" stroke="#713246" stroke-width="4"/>
+                <path d="M94 111Q64 136 82 166Q55 190 83 219M224 111q31 27 11 57 27 24-2 51" fill="none" stroke="#a94d3e" stroke-width="23" stroke-linecap="round"/>
+                <path d="M79 87q16-23 33-36M238 85q-13-22-30-34M77 181q-17 22 7 36M239 181q17 22-7 36" fill="none" stroke="#e08355" stroke-width="8" stroke-linecap="round"/>
+              </g>
+              <g id="hairNeat" class="avatar-layer hidden-layer">
+                <path d="M80 142Q58 69 104 35Q156-4 211 35Q255 65 237 145L214 180H101Z" fill="url(#hairGold)" stroke="#713246" stroke-width="4"/>
+                <path d="M88 117Q47 204 95 276M234 117q40 87-9 159" fill="none" stroke="#9f493d" stroke-width="30" stroke-linecap="round"/>
+                <path d="M84 101Q103 39 159 39q57 3 77 63" fill="none" stroke="#e78b5d" stroke-width="9"/>
+                <path d="M225 186q31 12 4 32-27-12-4-32" fill="#f36fa8"/><circle cx="231" cy="201" r="5" fill="#ffd166"/>
+              </g>
+              <circle cx="160" cy="130" r="70" fill="#f8cfb2" stroke="#d99d7d" stroke-width="3"/>
+              <path d="M91 112Q101 45 159 47q60 1 71 65-28-10-49-44-28 35-90 44" fill="url(#hairGold)" stroke="#713246" stroke-width="4"/>
+              <path d="M119 118q14-9 28 1M173 119q14-10 29 1" fill="none" stroke="#814043" stroke-width="4" stroke-linecap="round"/>
+              <path d="M119 128q8-8 16-5M201 128q-8-8-16-5" fill="none" stroke="#4b3245" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="136" cy="137" rx="13" ry="17" fill="#fff" stroke="#49344c" stroke-width="3"/><ellipse cx="187" cy="137" rx="13" ry="17" fill="#fff" stroke="#49344c" stroke-width="3"/>
+              <ellipse cx="138" cy="140" rx="8" ry="11" fill="#5bc9d8"/><ellipse cx="189" cy="140" rx="8" ry="11" fill="#5bc9d8"/>
+              <ellipse cx="139" cy="143" rx="5" ry="7" fill="#274d69"/><ellipse cx="190" cy="143" rx="5" ry="7" fill="#274d69"/>
+              <circle cx="135" cy="133" r="4" fill="#fff"/><circle cx="186" cy="133" r="4" fill="#fff"/>
+              <path d="M148 164q12 10 25 0" fill="none" stroke="#c84f7c" stroke-width="4" stroke-linecap="round"/>
+              <path d="M153 164q7 5 14 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="113" cy="151" r="10" fill="#ef91aa" opacity=".42"/><circle cx="207" cy="151" r="10" fill="#ef91aa" opacity=".42"/>
+              <g id="messyMarks"><path d="M105 145l13-4M199 103l10 6" stroke="#9c806e" stroke-width="5" stroke-linecap="round" opacity=".55"/><circle cx="217" cy="166" r="4" fill="#9c806e" opacity=".45"/></g>
+              <path d="M143 187h34l3 28h-40Z" fill="#efb895"/>
+              <g id="baseOutfit">
+                <path d="M108 208q51-21 103 0l18 140-16-8-12 11-18-8-20 9-18-10-17 8-18-11-22 9Z" fill="#918b91" stroke="#69636b" stroke-width="3"/>
+                <path d="M109 216 73 298M209 216l38 82" stroke="#f7cbae" stroke-width="27" stroke-linecap="round"/>
+                <path d="m88 267 25 6-12 49-26-8z" fill="#b3aeb7"/><path d="m162 278 34 9-7 31-34-8z" fill="#d1bd77" stroke="#6e6873" stroke-width="3"/><path d="m103 235 16 5M205 333l13-4" stroke="#66616a" stroke-width="5"/><path d="m127 251 9-7 9 8-8 10zM190 225l8 5-7 9-8-7z" fill="#6c666e"/>
+                <path d="m124 346-6 61M196 346l6 61" stroke="#f7cbae" stroke-width="31" stroke-linecap="round"/>
+                <path d="M102 374h33v25h-34z" fill="#d7b6c1"/><path d="M184 382h34v18h-34z" fill="#b8d4c9"/>
+                <path d="M97 399q22-17 46 3l-4 16H94Z" fill="#746d7d"/><path d="M179 402q24-20 47-3l2 19h-47Z" fill="#8f8896"/>
+              </g>
+              <g id="dressRoseLayer" class="avatar-layer hidden-layer"><path d="M116 205q44-15 88 0l10 71q27 35 36 92H70q8-55 36-92Z" fill="url(#roseDress)"/><path d="m109 218-36 80M211 218l36 80" stroke="#f7cbae" stroke-width="27" stroke-linecap="round"/><path d="M107 277q53 22 107 0" fill="none" stroke="#ffd166" stroke-width="9"/><circle cx="112" cy="321" r="7" fill="#ffd166"/><circle cx="160" cy="338" r="7" fill="#8de2c4"/><circle cx="207" cy="319" r="7" fill="#ffd166"/></g>
+              <g id="dressVioletLayer" class="avatar-layer hidden-layer"><path d="M114 205q46-17 92 0l5 66q27 43 33 97H76q6-54 32-97Z" fill="url(#violetDress)"/><path d="m110 218-36 80M210 218l36 80" stroke="#f7cbae" stroke-width="27" stroke-linecap="round"/><path d="M94 321q66 39 132 0" fill="none" stroke="#e5ceff" stroke-width="10"/><path d="M123 222q37 25 74 0" fill="none" stroke="#ffd8ea" stroke-width="7"/></g>
+              <g id="dressMintLayer" class="avatar-layer hidden-layer"><path d="M115 205q45-15 90 0l7 70q30 42 38 93H70q9-52 37-93Z" fill="url(#mintDress)"/><path d="m110 218-36 80M210 218l36 80" stroke="#f7cbae" stroke-width="27" stroke-linecap="round"/><path d="M91 329q69 35 138 0" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="5 9"/><path d="m144 213 16 16 16-16" fill="#fff"/></g>
+              <g id="dressStarLayer" class="avatar-layer hidden-layer"><path d="M114 205q46-17 92 0l6 67q27 38 36 96H72q9-58 36-96Z" fill="#263b79"/><path d="m110 218-36 80M210 218l36 80" stroke="#f7cbae" stroke-width="27" stroke-linecap="round"/><g fill="#ffd166"><path d="m114 302 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z"/><path d="m191 325 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z"/><circle cx="164" cy="288" r="5"/></g></g>
+              <g id="shoesPurpleLayer" class="avatar-layer hidden-layer"><path d="M96 399q24-19 49 2l-5 19H92Z" fill="#8a55d6"/><path d="M177 402q25-22 50-3l2 21h-49Z" fill="#8a55d6"/><path d="M101 407h36M184 407h36" stroke="#ffd166" stroke-width="5"/></g>
+              <g id="shoesPinkLayer" class="avatar-layer hidden-layer"><path d="M96 399q24-19 49 2l-5 19H92Z" fill="#ef6ba5"/><path d="M177 402q25-22 50-3l2 21h-49Z" fill="#ef6ba5"/><circle cx="118" cy="401" r="6" fill="#fff"/><circle cx="203" cy="401" r="6" fill="#fff"/></g>
+              <g id="crownLayer" class="avatar-layer hidden-layer"><path d="m111 63-9-46 35 26 23-38 25 38 34-26-9 49Z" fill="#ffd166" stroke="#e9a72b" stroke-width="4"/><circle cx="160" cy="37" r="7" fill="#ef6ba5"/><circle cx="124" cy="50" r="5" fill="#8de2c4"/><circle cx="197" cy="50" r="5" fill="#9b5de5"/></g>
+              <g id="headbandLayer" class="avatar-layer hidden-layer"><path d="M101 86q59-53 119 1" fill="none" stroke="#f270a9" stroke-width="12"/><path d="M202 60q30-23 32 10-27 19-32-10M201 61q-27-21-30 9 26 20 30-9" fill="#ff9bc4"/></g>
+              <g id="necklaceLayer" class="avatar-layer hidden-layer"><path d="M137 196q23 26 47 0" fill="none" stroke="#ffd166" stroke-width="5"/><path d="m160 214 9 12-9 10-9-10Z" fill="#ef6ba5"/></g>
+            </svg>
+          </div>
+          <div class="home-collections">
+            <div class="collection-row"><span>הַמֶּלְתָּחָה</span><div id="ownedWardrobe" class="owned-items"><i>עוד מעט יתמלא כאן ✨</i></div></div>
+            <div class="collection-row toy-row"><span>אֹסֶף הַצַּעֲצוּעִים</span><div id="homeToyCollection" class="owned-items"><i>המדף מחכה לצעצוע הראשון</i></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game screen hidden">
+      <div id="examBanner" class="exam-banner hidden"><strong>מבחן פתיחת חדר</strong><span>10 תרגילים ללא המחשה • צריך לפחות 8 תשובות נכונות</span></div>
+      <div class="journey-bar"><div><span class="journey-label">מסלול הכוכבים</span><div class="progress-track"><span id="progressFill"></span></div></div><strong id="progressText">0 מתוך 4</strong><div class="streak-pill">בסיום: בחירה אחת מתוך ארבע 🎁</div></div>
+      <div class="game-layout"><aside id="gameAvatarSlot" class="game-avatar-slot"></aside><div class="learning-zone">
+        <section class="visual-card"><div class="card-title"><span class="small-icon">◉</span><div><strong>רואים את הכפל</strong><small id="visualCaption">קבוצות שוות עוזרות לנו לחשוב</small></div></div><div class="groups" id="groups" aria-label="המחשה של תרגיל הכפל"></div><button class="strategy-button" id="strategyButton">💡 אפשר רמז קטן</button><div class="strategy hidden" id="strategyBox"></div></section>
+        <section class="question-card"><div class="reward-preview"><span>כל תשובה נכונה</span><b>+2 🪙</b></div><span class="question-kicker">התרגיל שלך</span><div class="equation" id="equation" aria-label="תרגיל"></div><label for="answerInput">מה גילית?</label><div class="answer-row"><input id="answerInput" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"/><button id="checkButton" class="check-button">בודקות</button></div><p id="feedback" class="feedback">אפשר לספור את הקבוצות, לא צריך למהר.</p><div class="attempt-dots" id="attemptDots"></div></section>
+      </div></div>
+    </section>
+
+    <section id="finishScreen" class="finish screen hidden"><div class="finish-star">★</div><span class="eyebrow">המסלול הושלם!</span><h2 id="finishHeading">נועה זוהרת — ואת אלופה</h2><p id="finishText"></p><div class="summary-cards"><div><strong id="correctStat">0</strong><span>תרגילים שהצלחת</span></div><div><strong id="coinStat">0</strong><span>מטבעות בארנק</span></div><div><strong id="itemStat">0</strong><span>פריטים שאספת</span></div></div><div class="finish-actions"><button class="primary-button" id="finishPrizeButton">לבחירת פרס אחד מתוך ארבעה 🎁</button><button class="secondary-button" id="againButton">מסלול נוסף</button><button class="secondary-button" id="finishShopButton">לבקר בחנות 🛍️</button></div></section>
+
+    <section id="collectionScreen" class="collection-screen screen hidden"><div class="collection-heading"><span class="eyebrow">הָאֹסֶף שֶׁלִּי</span><h2 id="collectionTitle">קיר האוצרות</h2><p>לכל פריט מקום קבוע. פריט שקוף עדיין מחכה בחנות.</p></div><div id="collectionWall" class="collection-wall"></div></section>
+  </main>
+
+  <dialog id="wardrobeDialog" class="game-dialog wardrobe-dialog"><button class="dialog-close" data-close="wardrobeDialog" aria-label="סגירה">×</button><span class="eyebrow">הַמֶּלְתָּחָה שֶׁל נוֹעָה</span><h2 id="wardrobeTitle">קִרְאִי וּבַחֲרִי</h2><p id="wardrobeText">פריטים שכבר אספת אפשר להחליף בכל זמן.</p><div class="wardrobe-token-line" id="wardrobeTokenLine">נִשְׁאֲרוּ לָךְ <b id="wardrobeTokenCount">0</b> בְּחִירוֹת חֲדָשׁוֹת</div><div id="wardrobeChoices" class="choice-grid word-choice-grid"></div><p id="wardrobeEmpty" class="empty-state hidden">אָסַפְתְּ אֶת כָּל פְּרִיטֵי הַמֶּלְתָּחָה! ✨</p></dialog>
+  <dialog id="roomRewardDialog" class="game-dialog room-reward-dialog"><button class="dialog-close" data-close="roomRewardDialog" aria-label="סגירה">×</button><span class="eyebrow">הַפְּרָס שֶׁלָּךְ</span><h2>אַרְבָּעָה פְּרִיטִים — בְּחִירָה אַחַת</h2><p>בחרי פריט לבוש לנועה או פריט חדש לחדר.</p><div id="roomRewardChoices" class="choice-grid room-choice-grid"></div><p id="roomRewardEmpty" class="empty-state hidden">כָּל הַפְּרִיטִים כְּבָר נֶאֶסְפוּ! ✨</p></dialog>
+  <dialog id="shopDialog" class="game-dialog shop-dialog"><button class="dialog-close" data-close="shopDialog" aria-label="סגירה">×</button><div class="shop-header"><div><span class="eyebrow">החנות של לולי</span><h2>מה נוסיף לאוסף?</h2></div><div class="dialog-wallet">🪙 <b id="shopCoins">0</b></div></div><div class="collection-shelf"><span>פריטי האוסף שכבר נקנו</span><div id="toyCollection"><i>המדפים מחכים לפריט הראשון שלך</i></div></div><div id="shopItems" class="shop-grid"></div><p class="shop-note">בחנות קונים רק פריטי אוסף. כל קנייה מושלמת בעזרת תרגיל כפל 🌟</p></dialog>
+  <dialog id="lockedRoomDialog" class="game-dialog locked-room-dialog"><button class="dialog-close" data-close="lockedRoomDialog" aria-label="סגירה">×</button><div class="dialog-hero" id="lockedRoomIcon">🔒</div><span class="eyebrow">חדר נעול</span><h2 id="lockedRoomTitle">החדר עדיין נעול</h2><p id="lockedRoomText"></p><button class="primary-button hidden" id="startUnlockExam">אני מוכנה לבוחן</button></dialog>
+  <dialog id="resetDialog" class="game-dialog reset-dialog"><button class="dialog-close" data-close="resetDialog" aria-label="סגירה">×</button><div class="dialog-hero">↻</div><span class="eyebrow">התחלה חדשה</span><h2>האם ברצונך לאפס ולהתחיל הכל מהתחלה?</h2><p id="resetDialogText">כל ההתקדמות, המטבעות והפריטים יימחקו.</p><div class="reset-actions"><button class="danger-button" id="confirmResetButton">כן, לאפס הכל</button><button class="secondary-button" data-close="resetDialog">לא, לחזור למשחק</button></div></dialog>
+  <dialog id="purchaseDialog" class="game-dialog purchase-dialog"><div class="purchase-icon" id="purchaseToyIcon">🧸</div><span class="eyebrow">אתגר הקנייה</span><h2 id="purchaseTitle">הדובי כמעט שלך!</h2><p>פתרי את התרגיל כדי להשלים את הקנייה:</p><div class="purchase-equation" id="purchaseEquation"></div><label for="purchaseAnswer">התשובה שלי</label><div class="purchase-answer"><input id="purchaseAnswer" inputmode="numeric" maxlength="3" autocomplete="off"/><button id="purchaseCheck">משלימות קנייה</button></div><p id="purchaseFeedback" class="purchase-feedback"></p><button class="text-button" id="cancelPurchase">חוזרות לחנות</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
